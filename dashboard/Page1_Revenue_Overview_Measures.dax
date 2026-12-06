@@ -1,0 +1,90 @@
+/*
+Week 4 Day 17 — Jaykishan
+Power BI measures for Page 1: Revenue Overview
+
+Import monthly_kpis.csv into Power BI as table: monthly_kpis
+Expected grain: one row per report_month.
+These measures respect the current report_month/date filter context.
+
+IMPORTANT:
+- The Day 16 CSV must be populated from approved Week 2 source data first.
+- Amounts are source amount units. Do not apply INR/USD formatting until currency is confirmed.
+- If your imported table name differs, replace `monthly_kpis` below.
+*/
+
+Total MRR - Latest Month =
+VAR LatestMonth =
+    MAX ( monthly_kpis[report_month] )
+RETURN
+    CALCULATE (
+        MAX ( monthly_kpis[total_mrr_source_amount] ),
+        KEEPFILTERS ( monthly_kpis[report_month] = LatestMonth )
+    )
+
+MRR Growth % - Latest Month =
+VAR LatestMonth =
+    MAX ( monthly_kpis[report_month] )
+RETURN
+    CALCULATE (
+        MAX ( monthly_kpis[mrr_growth_pct] ),
+        KEEPFILTERS ( monthly_kpis[report_month] = LatestMonth )
+    )
+
+Active Subscriptions - Latest Month =
+VAR LatestMonth =
+    MAX ( monthly_kpis[report_month] )
+RETURN
+    CALCULATE (
+        MAX ( monthly_kpis[active_subscriptions] ),
+        KEEPFILTERS ( monthly_kpis[report_month] = LatestMonth )
+    )
+
+New MRR - Latest Month =
+VAR LatestMonth =
+    MAX ( monthly_kpis[report_month] )
+RETURN
+    CALCULATE (
+        MAX ( monthly_kpis[new_mrr_source_amount] ),
+        KEEPFILTERS ( monthly_kpis[report_month] = LatestMonth )
+    )
+
+Churned MRR - Latest Month =
+VAR LatestMonth =
+    MAX ( monthly_kpis[report_month] )
+RETURN
+    CALCULATE (
+        MAX ( monthly_kpis[churned_mrr_source_amount] ),
+        KEEPFILTERS ( monthly_kpis[report_month] = LatestMonth )
+    )
+
+Net MRR Movement - Latest Month =
+VAR LatestMonth =
+    MAX ( monthly_kpis[report_month] )
+RETURN
+    CALCULATE (
+        MAX ( monthly_kpis[net_mrr_movement_source_amount] ),
+        KEEPFILTERS ( monthly_kpis[report_month] = LatestMonth )
+    )
+
+/*
+Optional helper measure for a subtitle/card tooltip.
+Returns the month represented by the KPI cards.
+*/
+KPI Reporting Month =
+VAR LatestMonth =
+    MAX ( monthly_kpis[report_month] )
+RETURN
+    IF (
+        NOT ISBLANK ( LatestMonth ),
+        FORMAT ( LatestMonth, "MMM yyyy" )
+    )
+
+/*
+Suggested formatting in Power BI:
+- Total MRR, New MRR, Churned MRR, Net MRR Movement: Decimal number, 2 decimals,
+  no currency symbol until source currency is confirmed.
+- MRR Growth %: Percentage, 1 decimal place IF the source mrr_growth_pct is stored
+  as a ratio (0.052). If it is stored as 5.2 for 5.2%, use Decimal number with
+  a literal % suffix or divide by 100 in a display measure. Verify source convention.
+- Active Subscriptions: Whole number.
+*/
