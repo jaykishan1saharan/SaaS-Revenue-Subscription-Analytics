@@ -1,6 +1,6 @@
 # Week 3 — Marketing spend availability audit
 
-**Audit date:** 2026-11-26
+**Audit date:** 2026-12-07
 
 **Scope:** Repository data, documentation, schemas, analysis code, reports, and notebooks
 
